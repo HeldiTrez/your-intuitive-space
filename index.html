@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Your Intuitive Space · Anaiss – Engel-Channeling & innere Führung</title>
   <meta name="description" content="Finde Klarheit und komm zurück in deine innere Führung. 1:1 Engel-Channeling Sessions mit Anaiss – online, auf Deutsch." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Schriften lokal gehostet (keine Verbindung zu Google) -->
+  <style>
+    @font-face { font-family:'Cormorant Garamond'; font-style:normal; font-weight:300; font-display:swap; src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2'); }
+    @font-face { font-family:'Cormorant Garamond'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2'); }
+    @font-face { font-family:'Cormorant Garamond'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2'); }
+    @font-face { font-family:'Cormorant Garamond'; font-style:italic; font-weight:300; font-display:swap; src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2'); }
+    @font-face { font-family:'Cormorant Garamond'; font-style:italic; font-weight:400; font-display:swap; src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2'); }
+    @font-face { font-family:'Cormorant Garamond'; font-style:italic; font-weight:600; font-display:swap; src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'); }
+    @font-face { font-family:'Jost'; font-style:normal; font-weight:300; font-display:swap; src:url(fonts/jost-latin-300-normal.woff2) format('woff2'); }
+    @font-face { font-family:'Jost'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/jost-latin-400-normal.woff2) format('woff2'); }
+    @font-face { font-family:'Jost'; font-style:normal; font-weight:500; font-display:swap; src:url(fonts/jost-latin-500-normal.woff2) format('woff2'); }
+  </style>
   <style>
     :root {
       --deep-purple: #2D1B4E; --mid-purple: #4D3B6E; --soft-purple: #6B4E8C;
@@ -113,6 +122,12 @@
     .lm-form input { padding:0.9rem 1.2rem; border:1px solid rgba(45,27,78,0.2); background:var(--white); font-family:'Jost',sans-serif; font-size:0.9rem; color:var(--text-dark); outline:none; transition:border-color 0.3s; }
     .lm-form input:focus { border-color:var(--soft-purple); }
     .lm-form input::placeholder { color:rgba(45,27,78,0.35); }
+    .lm-single { grid-template-columns: 1fr !important; max-width: 520px; }
+    a.lm-download { text-decoration:none; font-weight:500; padding:0.8rem 1.8rem; font-size:0.75rem; transition:transform 0.3s, box-shadow 0.3s; }
+    a.lm-download:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,169,110,0.4); }
+    .lm-note { margin-top:1rem; font-size:0.72rem; letter-spacing:0.08em; color:rgba(255,255,255,0.45); font-weight:300; }
+    .cta-alt { margin-top:1.4rem; font-size:0.85rem; color:rgba(255,255,255,0.6); letter-spacing:0.05em; }
+    .cta-alt a { color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,169,110,0.4); }
     .lm-disclaimer { font-size:0.72rem; color:var(--text-mid); margin-top:0.5rem; font-weight:300; }
 
     /* CTA */
@@ -149,16 +164,6 @@
     .modal-content em { color:var(--soft-purple); font-style:italic; }
 
     /* COOKIE */
-    #cookie-banner { position:fixed; bottom:0; left:0; right:0; z-index:999; background:var(--deep-purple); border-top:1px solid rgba(201,169,110,0.3); padding:1rem 2rem; transform:translateY(100%); transition:transform 0.4s ease; }
-    #cookie-banner.visible { transform:translateY(0); }
-    .cookie-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
-    .cookie-inner p { font-size:0.85rem; color:rgba(255,255,255,0.8); font-weight:300; }
-    .cookie-inner a { color:var(--gold); text-decoration:none; }
-    .cookie-btns { display:flex; gap:0.8rem; }
-    .cookie-accept { padding:0.6rem 1.5rem; background:var(--gold); color:var(--deep-purple); border:none; font-family:'Jost',sans-serif; font-size:0.78rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:opacity 0.2s; }
-    .cookie-accept:hover { opacity:0.85; }
-    .cookie-decline { padding:0.6rem 1.5rem; background:transparent; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.3); font-family:'Jost',sans-serif; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:border-color 0.2s; }
-    .cookie-decline:hover { border-color:var(--gold); color:var(--gold); }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
@@ -183,9 +188,9 @@
         <li><a href="#cta" data-i18n="nav.book"></a></li>
       </ul>
       <div class="lang-switcher">
-        <button class="lang-btn active" onclick="setLang('de')">DE</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" onclick="setLang('es')">ES</button>
+        <button class="lang-btn active" onclick="setLang('de', true)">DE</button>
+        <button class="lang-btn" onclick="setLang('en', true)">EN</button>
+        <button class="lang-btn" onclick="setLang('es', true)">ES</button>
       </div>
     </div>
   </nav>
@@ -255,7 +260,7 @@
             <li data-i18n="offers.card1.li3"></li>
             <li data-i18n="offers.card1.li4"></li>
           </ul>
-          <a href="mailto:contact@yourintuitivespace.com?subject=Einzel-Session" class="btn-card" data-i18n="offers.inquire"></a>
+          <a href="mailto:contact@yourintuitivespace.com" data-mail="single" class="btn-card" data-i18n="offers.inquire"></a>
         </div>
         <div class="card featured reveal">
           <div class="card-badge" data-i18n="offers.recommended"></div>
@@ -270,34 +275,23 @@
             <li data-i18n="offers.card2.li3"></li>
             <li data-i18n="offers.card2.li4"></li>
           </ul>
-          <a href="mailto:contact@yourintuitivespace.com?subject=3er-Paket" class="btn-card" data-i18n="offers.inquire"></a>
+          <a href="mailto:contact@yourintuitivespace.com" data-mail="package" class="btn-card" data-i18n="offers.inquire"></a>
         </div>
       </div>
     </div>
   </section>
 
   <section id="leadmagnet">
-    <div class="lm-inner">
+    <div class="lm-inner lm-single">
       <div class="reveal">
         <div class="lm-book">
           <p class="lm-book-eyebrow" data-i18n="guide.badge"></p>
           <h3 class="lm-book-title" data-i18n-html="guide.book_title"></h3>
           <div class="lm-book-divider"></div>
           <p class="lm-book-sub" data-i18n="guide.book_sub"></p>
-          <span class="lm-free-badge" data-i18n="guide.download"></span>
+          <a id="guide-link" href="guides/3-Zeichen-Intuition-DE.pdf" download class="lm-free-badge lm-download" data-i18n="guide.download"></a>
+          <p class="lm-note" data-i18n="guide.note"></p>
         </div>
-      </div>
-      <div class="lm-text reveal">
-        <p class="section-eyebrow" style="text-align:left;" data-i18n="guide.eyebrow"></p>
-        <h2 data-i18n="guide.title"></h2>
-        <p data-i18n="guide.p1"></p>
-        <p data-i18n="guide.p2"></p>
-        <form class="lm-form" onsubmit="handleSubmit(event)">
-          <input type="text" data-i18n-placeholder="guide.name_placeholder" required />
-          <input type="email" data-i18n-placeholder="guide.email_placeholder" required />
-          <button type="submit" class="btn-primary" data-i18n="guide.submit"></button>
-        </form>
-        <p class="lm-disclaimer" data-i18n="guide.disclaimer"></p>
       </div>
     </div>
   </section>
@@ -307,13 +301,14 @@
       <div class="cta-symbol reveal">✦</div>
       <h2 class="reveal" data-i18n-html="cta.title"></h2>
       <p class="reveal" data-i18n="cta.sub"></p>
-      <a href="https://calendly.com/yourintuitivespace/engel-channeling-session-60-min" target="_blank" class="btn-primary reveal" data-i18n="cta.btn"></a>
+      <a href="mailto:contact@yourintuitivespace.com" data-mail="general" class="btn-primary reveal" data-i18n="cta.btn"></a>
+      <p class="cta-alt reveal"><span data-i18n="cta.insta_label"></span> <a href="https://www.instagram.com/your.intuitivespace/" target="_blank" rel="noopener">@your.intuitivespace</a></p>
       <p class="cta-contact reveal"><span data-i18n="cta.email_label"></span> <a href="mailto:contact@yourintuitivespace.com">contact@yourintuitivespace.com</a></p>
     </div>
   </section>
 
   <footer>
-    <p>© 2025 Your Intuitive Space · Anaiss &nbsp;·&nbsp;
+    <p>© <span id="year">2026</span> Your Intuitive Space · Anaiss &nbsp;·&nbsp;
       <a href="#" onclick="openModal('impressum')">Impressum</a> &nbsp;·&nbsp;
       <a href="#" onclick="openModal('datenschutz')">Datenschutz</a>
     </p>
@@ -326,18 +321,16 @@
       <button class="modal-close" onclick="closeModal('impressum')">✕</button>
       <h2 class="modal-title">Impressum</h2>
       <div class="modal-content">
-        <h3>Angaben gemäß § 5 TMG</h3>
+        <h3>Angaben gemäß § 5 DDG</h3>
         <p><strong>Helga Dinora Triste Juárez</strong><br/>Freiberuflerin<br/>Wolzenseeweg 18<br/>13599 Berlin<br/>Deutschland</p>
         <h3>Kontakt</h3>
         <p>E-Mail: <a href="mailto:contact@yourintuitivespace.com">contact@yourintuitivespace.com</a></p>
-        <h3>Steuernummer</h3>
-        <p>Steuernummer: <em>[folgt in Kürze]</em><br/>Zuständiges Finanzamt: Finanzamt Berlin</p>
         <h3>Berufsbezeichnung</h3>
         <p>Freiberuflerin · Spirituelle Begleitung & Engel-Channeling</p>
-        <h3>Verantwortlich für den Inhalt (§ 55 Abs. 2 RStV)</h3>
+        <h3>Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)</h3>
         <p>Helga Dinora Triste Juárez<br/>Wolzenseeweg 18, 13599 Berlin</p>
         <h3>Haftung für Inhalte</h3>
-        <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>
+        <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>
         <h3>Urheberrecht</h3>
         <p>Die durch die Seitenbetreiberin erstellten Inhalte unterliegen dem deutschen Urheberrecht. Die Vervielfältigung bedarf der schriftlichen Zustimmung der jeweiligen Autorin.</p>
         <h3>Streitschlichtung (§ 36 VSBG)</h3>
@@ -357,10 +350,13 @@
         <h3>1. Verantwortliche Stelle</h3>
         <p><strong>Helga Dinora Triste Juárez</strong><br/>Wolzenseeweg 18, 13599 Berlin<br/>E-Mail: <a href="mailto:contact@yourintuitivespace.com">contact@yourintuitivespace.com</a></p>
         <h3>2. Datenerfassung</h3>
-        <p><strong>Cookies:</strong> Diese Website verwendet technisch notwendige Cookies.</p>
-        <p><strong>Kontakt / E-Mail:</strong> Ihre Angaben werden zur Bearbeitung der Anfrage gespeichert und nicht weitergegeben.</p>
-        <p><strong>Calendly:</strong> Bei Buchungen gelten die Datenschutzbestimmungen von Calendly (calendly.com/privacy).</p>
-        <p><strong>Google Fonts:</strong> Diese Seite nutzt Google Fonts. Dabei wird Ihre IP-Adresse an Google-Server übermittelt.</p>
+        <p><strong>Hosting:</strong> Diese Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf verarbeitet der Hoster technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite), um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+        <p><strong>Keine Cookies:</strong> Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.</p>
+        <p><strong>Sprachauswahl:</strong> Wenn Sie die Sprache über die Buttons DE / EN / ES wechseln, wird Ihre Auswahl ausschließlich lokal in Ihrem Browser (Local Storage) gespeichert. Diese Information wird nicht an mich übertragen und kann jederzeit über die Browsereinstellungen gelöscht werden.</p>
+        <p><strong>Schriftarten:</strong> Die verwendeten Schriftarten werden direkt von dieser Website geladen. Es besteht keine Verbindung zu Servern von Google oder anderen Anbietern.</p>
+        <p><strong>Kostenloser Guide:</strong> Der Guide kann ohne Angabe personenbezogener Daten als PDF heruntergeladen werden.</p>
+        <p><strong>Kontakt per E-Mail:</strong> Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminvereinbarung (Art. 6 Abs. 1 lit. b DSGVO). Ihre Daten werden nicht an Dritte weitergegeben.</p>
+        <p><strong>Instagram:</strong> Diese Website enthält einen einfachen Link zu meinem Instagram-Profil, aber keine eingebetteten Inhalte. Erst wenn Sie den Link anklicken, gelangen Sie zu Instagram (Meta Platforms Ireland Ltd.). Wenn Sie mich dort per Direktnachricht kontaktieren, gelten zusätzlich die Datenschutzbestimmungen von Meta (privacycenter.instagram.com).</p>
         <h3>3. Ihre Rechte</h3>
         <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung Ihrer gespeicherten Daten. Kontakt: <a href="mailto:contact@yourintuitivespace.com">contact@yourintuitivespace.com</a></p>
         <h3>4. Datensicherheit</h3>
@@ -371,22 +367,12 @@
     </div>
   </div>
 
-  <!-- COOKIE BANNER -->
-  <div id="cookie-banner">
-    <div class="cookie-inner">
-      <p id="cookie-text">🍪 <span data-i18n="cookie.text"></span> <a href="#" onclick="openModal('datenschutz')" data-i18n="cookie.more"></a></p>
-      <div class="cookie-btns">
-        <button onclick="acceptCookies()" class="cookie-accept" data-i18n="cookie.accept"></button>
-        <button onclick="declineCookies()" class="cookie-decline" data-i18n="cookie.decline"></button>
-      </div>
-    </div>
-  </div>
 
   <script>
   // ── TRANSLATIONS ────────────────────────────────────────────────────────────
   const i18n = {
     de: {
-      'nav.about': 'Über Anaiss', 'nav.offers': 'Angebote', 'nav.guide': 'Gratis Guide', 'nav.book': 'Session buchen',
+      'nav.about': 'Über Anaiss', 'nav.offers': 'Angebote', 'nav.guide': 'Gratis Guide', 'nav.book': 'Session anfragen',
       'hero.eyebrow': 'Engel-Channeling · 1:1 Sessions online',
       'hero.title': 'Finde Klarheit und komm zurück in<br/><em>deine innere Führung</em>',
       'hero.sub': 'Wir sind spirituelle Wesen in einer menschlichen Erfahrung. Engel‑Channeling unterstützt dich dabei, deine eigene Intuition und innere Kraft wieder klarer zu spüren.',
@@ -409,21 +395,19 @@
       'offers.per_session': '/ Session', 'offers.per_package': '/ Paket', 'offers.inquire': 'Jetzt anfragen', 'offers.recommended': 'Empfohlen',
       'guide.badge': 'Gratis · Kostenloser Guide', 'guide.book_title': '3 Zeichen, dass deine<br/><em>Intuition spricht</em>',
       'guide.book_sub': 'Erkenne die stillen Botschaften deiner inneren Führung – und lerne, ihnen zu vertrauen.',
-      'guide.download': 'Kostenlos herunterladen', 'guide.eyebrow': 'Gratis Guide',
+      'guide.download': 'Kostenlos herunterladen ✦', 'guide.note': 'PDF · sofort · ohne Anmeldung', 'guide.eyebrow': 'Gratis Guide',
       'guide.title': 'Deine Intuition spricht – kannst du sie hören?',
       'guide.p1': 'In diesem kostenlosen Guide zeige ich dir die 3 häufigsten Zeichen, die deine Intuition sendet – und eine einfache Technik für den Alltag.',
       'guide.p2': 'Trag dich ein und erhalte deinen persönlichen Guide sofort per E‑Mail.',
       'guide.name_placeholder': 'Dein Vorname', 'guide.email_placeholder': 'Deine E‑Mail-Adresse',
       'guide.submit': 'Guide kostenlos erhalten ✦', 'guide.disclaimer': 'Kein Spam. Nur wertvolle Inhalte. Abmeldung jederzeit möglich.',
       'cta.title': 'Bereit, wieder in deine<br/><em>innere Kraft</em> zu kommen?',
-      'cta.sub': 'Schreib mir eine kurze Nachricht mit deinem Anliegen und deinen Terminwünschen.',
-      'cta.btn': 'Session buchen ✦', 'cta.email_label': 'Du kannst direkt über E‑Mail Kontakt aufnehmen:',
+      'cta.sub': 'Schreib mir eine kurze Nachricht mit deinem Anliegen, dem gewünschten Angebot und deinen Terminwünschen. Ich melde mich persönlich bei dir – mit Terminvorschlägen und allen Infos zu Ablauf und Bezahlung.',
+      'cta.btn': 'Per E‑Mail anfragen ✦', 'cta.insta_label': 'Oder schreib mir eine Direktnachricht auf Instagram:', 'cta.email_label': 'Meine E‑Mail-Adresse:',
       'footer.disclaimer': 'Meine Angebote dienen ausschließlich der persönlichen und spirituellen Entwicklung und ersetzen keine medizinische oder therapeutische Behandlung.',
-      'cookie.text': 'Diese Website verwendet Cookies für eine optimale Nutzererfahrung.', 'cookie.more': 'Mehr erfahren',
-      'cookie.accept': 'Alle akzeptieren', 'cookie.decline': 'Nur notwendige',
     },
     en: {
-      'nav.about': 'About Anaiss', 'nav.offers': 'Offerings', 'nav.guide': 'Free Guide', 'nav.book': 'Book Session',
+      'nav.about': 'About Anaiss', 'nav.offers': 'Offerings', 'nav.guide': 'Free Guide', 'nav.book': 'Request Session',
       'hero.eyebrow': 'Angel Channeling · 1:1 Sessions online',
       'hero.title': 'Find Clarity and Return to<br/><em>Your Inner Guidance</em>',
       'hero.sub': 'We are spiritual beings in a human experience. Angel Channeling helps you reconnect with your intuition and inner strength.',
@@ -446,21 +430,19 @@
       'offers.per_session': '/ Session', 'offers.per_package': '/ Package', 'offers.inquire': 'Inquire now', 'offers.recommended': 'Recommended',
       'guide.badge': 'Free Guide', 'guide.book_title': '3 Signs Your<br/><em>Intuition Is Speaking</em>',
       'guide.book_sub': 'Recognize the quiet messages of your inner guidance – and learn to trust them.',
-      'guide.download': 'Download for free', 'guide.eyebrow': 'Free Guide',
+      'guide.download': 'Download for free ✦', 'guide.note': 'PDF · instant · no sign-up', 'guide.eyebrow': 'Free Guide',
       'guide.title': 'Your intuition is speaking – can you hear it?',
       'guide.p1': 'In this free guide I show you the 3 most common signs your intuition sends – and a simple daily technique to reconnect.',
       'guide.p2': 'Sign up and receive your personal guide immediately by email.',
       'guide.name_placeholder': 'Your first name', 'guide.email_placeholder': 'Your email address',
       'guide.submit': 'Get free guide ✦', 'guide.disclaimer': 'No spam. Only valuable content. Unsubscribe anytime.',
       'cta.title': 'Ready to return to<br/><em>your inner power</em>?',
-      'cta.sub': 'Send me a short message with your intention and preferred times. I will get back to you with suggestions and all further information.',
-      'cta.btn': 'Book Session ✦', 'cta.email_label': 'You can also reach out directly by email:',
+      'cta.sub': 'Send me a short message with your intention, the offering you are interested in and your preferred times. I will get back to you personally with suggested dates and all details on the process and payment.',
+      'cta.btn': 'Request by email ✦', 'cta.insta_label': 'Or send me a direct message on Instagram:', 'cta.email_label': 'My email address:',
       'footer.disclaimer': 'My offerings are exclusively for personal and spiritual development and do not replace medical or therapeutic treatment.',
-      'cookie.text': 'This website uses cookies for an optimal experience.', 'cookie.more': 'Learn more',
-      'cookie.accept': 'Accept all', 'cookie.decline': 'Essential only',
     },
     es: {
-      'nav.about': 'Sobre Anaiss', 'nav.offers': 'Servicios', 'nav.guide': 'Guía Gratis', 'nav.book': 'Reservar Sesión',
+      'nav.about': 'Sobre Anaiss', 'nav.offers': 'Servicios', 'nav.guide': 'Guía Gratis', 'nav.book': 'Solicitar Sesión',
       'hero.eyebrow': 'Angel Channeling · Sesiones 1:1 online',
       'hero.title': 'Encuentra Claridad y Regresa a<br/><em>tu Guía Interior</em>',
       'hero.sub': 'Somos seres espirituales en una experiencia humana. El Angel Channeling te ayuda a reconectar con tu intuición y tu fuerza interior.',
@@ -483,23 +465,43 @@
       'offers.per_session': '/ Sesión', 'offers.per_package': '/ Paquete', 'offers.inquire': 'Solicitar ahora', 'offers.recommended': 'Recomendado',
       'guide.badge': 'Guía Gratuita', 'guide.book_title': '3 Señales de que tu<br/><em>Intuición te habla</em>',
       'guide.book_sub': 'Reconoce los mensajes silenciosos de tu guía interior – y aprende a confiar en ellos.',
-      'guide.download': 'Descargar gratis', 'guide.eyebrow': 'Guía Gratis',
+      'guide.download': 'Descargar gratis ✦', 'guide.note': 'PDF · al instante · sin registro', 'guide.eyebrow': 'Guía Gratis',
       'guide.title': 'Tu intuición te habla – ¿puedes escucharla?',
       'guide.p1': 'En esta guía gratuita te muestro las 3 señales más comunes que envía tu intuición – y una técnica sencilla para el día a día.',
       'guide.p2': 'Regístrate y recibe tu guía personal inmediatamente por email.',
       'guide.name_placeholder': 'Tu nombre', 'guide.email_placeholder': 'Tu dirección de email',
       'guide.submit': 'Obtener guía gratis ✦', 'guide.disclaimer': 'Sin spam. Solo contenido valioso. Cancela cuando quieras.',
       'cta.title': '¿Lista para volver a tu<br/><em>fuerza interior</em>?',
-      'cta.sub': 'Escríbeme un mensaje corto con tu intención y tus horarios preferidos. Te respondo con sugerencias y toda la información.',
-      'cta.btn': 'Reservar Sesión ✦', 'cta.email_label': 'También puedes contactarme directamente por email:',
+      'cta.sub': 'Escríbeme un mensaje corto con tu intención, la oferta que te interesa y tus días y horarios preferidos. Te respondo personalmente con propuestas de fecha y toda la información sobre el proceso y el pago.',
+      'cta.btn': 'Solicitar por email ✦', 'cta.insta_label': 'O escríbeme un mensaje directo en Instagram:', 'cta.email_label': 'Mi email:',
       'footer.disclaimer': 'Mis servicios son exclusivamente para el desarrollo personal y espiritual y no reemplazan ningún tratamiento médico o terapéutico.',
-      'cookie.text': 'Este sitio web utiliza cookies para una experiencia óptima.', 'cookie.more': 'Más información',
-      'cookie.accept': 'Aceptar todo', 'cookie.decline': 'Solo esenciales',
     }
   };
 
+  // ── GUIDES & E-MAIL-VORLAGEN ────────────────────────────────────────────────
+  const GUIDES = {
+    de: 'guides/3-Zeichen-Intuition-DE.pdf',
+    en: 'guides/3-Signs-Intuition-EN.pdf',
+    es: 'guides/3-Senales-Intuicion-ES.pdf'
+  };
+  const MAIL = {
+    de: { subject: { single:'Anfrage Einzel-Session', package:'Anfrage 3er-Paket', general:'Session-Anfrage' },
+          type: { single:'Einzel-Session (60 Min · 88 €)', package:'3er-Paket (3 × 60 Min · 222 €)', general:'Einzel-Session / 3er-Paket' },
+          body: t => `Hallo Anaiss,\n\nich interessiere mich für: ${t}\n\nMein Anliegen (kurz):\n\nMeine Terminwünsche (Tage / Uhrzeiten):\n\nSprache der Session: Deutsch / English / Español\n\nViele Grüße\n` },
+    en: { subject: { single:'Request: Single Session', package:'Request: 3-Session Package', general:'Session Request' },
+          type: { single:'Single Session (60 min · €88)', package:'3-Session Package (3 × 60 min · €222)', general:'Single Session / 3-Session Package' },
+          body: t => `Hi Anaiss,\n\nI'm interested in: ${t}\n\nMy intention (briefly):\n\nPreferred days / times:\n\nSession language: English / Deutsch / Español\n\nWarm regards\n` },
+    es: { subject: { single:'Solicitud: Sesión individual', package:'Solicitud: Paquete 3 sesiones', general:'Solicitud de sesión' },
+          type: { single:'Sesión individual (60 min · 88 €)', package:'Paquete 3 sesiones (3 × 60 min · 222 €)', general:'Sesión individual / Paquete 3 sesiones' },
+          body: t => `Hola Anaiss,\n\nMe interesa: ${t}\n\nMi intención (en breve):\n\nDías / horarios preferidos:\n\nIdioma de la sesión: Español / Deutsch / English\n\nUn abrazo\n` }
+  };
+  function buildMail(lang, kind) {
+    const m = MAIL[lang] || MAIL.de;
+    return 'mailto:contact@yourintuitivespace.com?subject=' + encodeURIComponent(m.subject[kind]) + '&body=' + encodeURIComponent(m.body(m.type[kind]));
+  }
+
   // ── LANGUAGE ENGINE ─────────────────────────────────────────────────────────
-  function setLang(lang) {
+  function setLang(lang, save) {
     const t = i18n[lang];
     // Update text nodes
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -519,13 +521,18 @@
     });
     // Update html lang attribute
     document.documentElement.lang = lang;
-    // Save preference
-    localStorage.setItem('lang', lang);
+    // Guide PDF in der passenden Sprache
+    const gl = document.getElementById('guide-link');
+    if (gl) gl.href = GUIDES[lang];
+    // E-Mail-Links mit vorausgefüllter Nachricht
+    document.querySelectorAll('[data-mail]').forEach(a => { a.href = buildMail(lang, a.dataset.mail); });
+    // Sprache nur speichern, wenn sie aktiv über die Buttons gewählt wurde
+    if (save) { try { localStorage.setItem('lang', lang); } catch(e) {} }
   }
 
   // Auto-detect language
   function detectLang() {
-    const saved = localStorage.getItem('lang');
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch(e) {}
     if (saved && i18n[saved]) return saved;
     const browser = navigator.language.slice(0,2).toLowerCase();
     if (browser === 'de') return 'de';
@@ -548,27 +555,13 @@
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // ── FORM ─────────────────────────────────────────────────────────────────────
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('button');
-    const lang = localStorage.getItem('lang') || 'de';
-    const msgs = { de: '✓ Danke! Schau in dein Postfach.', en: '✓ Thank you! Check your inbox.', es: '✓ ¡Gracias! Revisa tu bandeja.' };
-    btn.textContent = '✦ …';
-    btn.disabled = true;
-    setTimeout(() => { btn.textContent = msgs[lang]; btn.style.background = '#4D3B6E'; }, 1500);
-  }
-
   // ── MODALS ────────────────────────────────────────────────────────────────────
   function openModal(name) { event.preventDefault(); document.getElementById('modal-'+name).classList.add('active'); document.body.style.overflow='hidden'; }
   function closeModal(name) { document.getElementById('modal-'+name).classList.remove('active'); document.body.style.overflow=''; }
   function closeModalOutside(e,name) { if(e.target===document.getElementById('modal-'+name)) closeModal(name); }
 
-  // ── COOKIES ───────────────────────────────────────────────────────────────────
-  function showCookieBanner() { if(!localStorage.getItem('cookieConsent')) setTimeout(()=>document.getElementById('cookie-banner').classList.add('visible'),1000); }
-  function acceptCookies() { localStorage.setItem('cookieConsent','accepted'); document.getElementById('cookie-banner').classList.remove('visible'); }
-  function declineCookies() { localStorage.setItem('cookieConsent','declined'); document.getElementById('cookie-banner').classList.remove('visible'); }
-  showCookieBanner();
+  // ── FOOTER YEAR ───────────────────────────────────────────────────────────────────
+  document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
