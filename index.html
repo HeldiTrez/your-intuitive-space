@@ -91,6 +91,13 @@
     .card { background:rgba(255,255,255,0.04); border:1px solid rgba(201,169,110,0.2); padding:3rem 2.5rem; position:relative; overflow:hidden; transition:transform 0.3s,border-color 0.3s; }
     .card:hover { transform:translateY(-4px); border-color:rgba(201,169,110,0.5); }
     .card.featured { background:rgba(201,169,110,0.08); border-color:var(--gold); }
+    .card-price s { font-size:1.3rem; color:rgba(255,255,255,0.35); margin-right:0.5rem; }
+    .card-price b { font-weight:inherit; }
+    .promo-note { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:-1rem 0 1.5rem; }
+    .promo-banner { max-width:760px; margin:0 auto 3.5rem; padding:2.2rem 2rem; text-align:center; border:1px solid var(--gold); background:rgba(201,169,110,0.08); position:relative; }
+    .promo-banner h3 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(1.7rem,3.5vw,2.4rem); color:#fff; margin-bottom:0.8rem; }
+    .promo-banner p { color:rgba(255,255,255,0.75); font-weight:300; line-height:1.7; }
+    .promo-banner .promo-price { margin-top:1rem; color:var(--gold); letter-spacing:0.1em; font-weight:400; }
     .card-badge { position:absolute; top:1.2rem; right:1.2rem; font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--deep-purple); background:var(--gold); padding:0.3rem 0.7rem; }
     .card-number { font-family:'Cormorant Garamond',serif; font-size:4rem; font-weight:300; color:rgba(201,169,110,0.25); line-height:1; margin-bottom:1rem; }
     .card h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:var(--white); margin-bottom:0.5rem; }
@@ -247,13 +254,20 @@
         <h2 data-i18n="offers.title"></h2>
         <p data-i18n="offers.sub"></p>
       </div>
+      <div class="promo-banner promo-only reveal">
+        <h3 data-i18n="promo.title"></h3>
+        <p data-i18n="promo.text"></p>
+        <p class="promo-price" data-i18n="promo.price"></p>
+      </div>
       <div class="cards">
         <div class="card reveal">
+          <div class="card-badge promo-only" data-i18n="promo.badge"></div>
           <div class="card-number">01</div>
           <h3 data-i18n="offers.card1.title"></h3>
           <p class="card-duration" data-i18n="offers.card1.duration"></p>
           <p data-i18n="offers.card1.desc"></p>
-          <div class="card-price">88 € <span data-i18n="offers.per_session"></span></div>
+          <div class="card-price"><s class="promo-only">88 €</s><b id="price-single">77 €</b> <span data-i18n="offers.per_session"></span></div>
+          <p class="promo-note promo-only" data-i18n="promo.note"></p>
           <ul>
             <li data-i18n="offers.card1.li1"></li>
             <li data-i18n="offers.card1.li2"></li>
@@ -392,6 +406,7 @@
       'offers.card2.desc': 'Für tiefere Themen und nachhaltige Transformation. Drei Sessions, um konkrete Punkte aus dem Channeling zu vertiefen.',
       'offers.card2.li1': '3 aufeinander aufbauende Sessions', 'offers.card2.li2': 'Individueller Fokus & roten Faden',
       'offers.card2.li3': 'Integration zwischen den Sessions', 'offers.card2.li4': 'Begleitung auf dem Weg zur Klarheit',
+      'promo.title': 'Starte 2027 mit aktivierter Intuition.', 'promo.text': 'Eine Jahresstart-Session mit Engel-Channeling – für Klarheit, innere Führung und einen bewussten Neubeginn.', 'promo.price': '77 € statt 88 € · bis 31. Januar 2027', 'promo.badge': 'Jahresstart', 'promo.note': 'Jahresstart-Special · bis 31.01.2027',
       'offers.per_session': '/ Session', 'offers.per_package': '/ Paket', 'offers.inquire': 'Jetzt anfragen', 'offers.recommended': 'Empfohlen',
       'guide.badge': 'Gratis · Kostenloser Guide', 'guide.book_title': '3 Zeichen, dass deine<br/><em>Intuition spricht</em>',
       'guide.book_sub': 'Erkenne die stillen Botschaften deiner inneren Führung – und lerne, ihnen zu vertrauen.',
@@ -402,7 +417,7 @@
       'guide.name_placeholder': 'Dein Vorname', 'guide.email_placeholder': 'Deine E‑Mail-Adresse',
       'guide.submit': 'Guide kostenlos erhalten ✦', 'guide.disclaimer': 'Kein Spam. Nur wertvolle Inhalte. Abmeldung jederzeit möglich.',
       'cta.title': 'Bereit, wieder in deine<br/><em>innere Kraft</em> zu kommen?',
-      'cta.sub': 'Schreib mir eine kurze Nachricht mit deinem Anliegen, dem gewünschten Angebot und deinen Terminwünschen. Ich melde mich persönlich bei dir – mit Terminvorschlägen und allen Infos zu Ablauf und Bezahlung.',
+      'cta.sub': 'Schreib mir kurz, welches Angebot dich interessiert, worum es dir geht und ob du lieber vormittags oder nachmittags Zeit hast. Ich antworte dir persönlich mit konkreten Terminvorschlägen und allen Infos zu Ablauf und Bezahlung.',
       'cta.btn': 'Per E‑Mail anfragen ✦', 'cta.insta_label': 'Oder schreib mir eine Direktnachricht auf Instagram:', 'cta.email_label': 'Meine E‑Mail-Adresse:',
       'footer.disclaimer': 'Meine Angebote dienen ausschließlich der persönlichen und spirituellen Entwicklung und ersetzen keine medizinische oder therapeutische Behandlung.',
     },
@@ -427,6 +442,7 @@
       'offers.card2.desc': 'For deeper themes and lasting transformation. Three sessions to deepen specific points from the channeling.',
       'offers.card2.li1': '3 connected sessions', 'offers.card2.li2': 'Individual focus & red thread',
       'offers.card2.li3': 'Integration between sessions', 'offers.card2.li4': 'Guidance on your path to clarity',
+      'promo.title': 'Start 2027 with activated intuition.', 'promo.text': 'A New Year session with Angel Channeling – for clarity, inner guidance and a conscious new beginning.', 'promo.price': '€77 instead of €88 · until 31 January 2027', 'promo.badge': 'New Year', 'promo.note': 'New Year special · until 31 Jan 2027',
       'offers.per_session': '/ Session', 'offers.per_package': '/ Package', 'offers.inquire': 'Inquire now', 'offers.recommended': 'Recommended',
       'guide.badge': 'Free Guide', 'guide.book_title': '3 Signs Your<br/><em>Intuition Is Speaking</em>',
       'guide.book_sub': 'Recognize the quiet messages of your inner guidance – and learn to trust them.',
@@ -437,7 +453,7 @@
       'guide.name_placeholder': 'Your first name', 'guide.email_placeholder': 'Your email address',
       'guide.submit': 'Get free guide ✦', 'guide.disclaimer': 'No spam. Only valuable content. Unsubscribe anytime.',
       'cta.title': 'Ready to return to<br/><em>your inner power</em>?',
-      'cta.sub': 'Send me a short message with your intention, the offering you are interested in and your preferred times. I will get back to you personally with suggested dates and all details on the process and payment.',
+      'cta.sub': 'Send me a short message: which offering you are interested in, what it is about for you, and whether you prefer mornings or afternoons. I will reply personally with concrete date suggestions and all details on the process and payment.',
       'cta.btn': 'Request by email ✦', 'cta.insta_label': 'Or send me a direct message on Instagram:', 'cta.email_label': 'My email address:',
       'footer.disclaimer': 'My offerings are exclusively for personal and spiritual development and do not replace medical or therapeutic treatment.',
     },
@@ -462,6 +478,7 @@
       'offers.card2.desc': 'Para temas más profundos y transformación duradera. Tres sesiones para profundizar puntos concretos del channeling.',
       'offers.card2.li1': '3 sesiones conectadas', 'offers.card2.li2': 'Enfoque individual & hilo conductor',
       'offers.card2.li3': 'Integración entre sesiones', 'offers.card2.li4': 'Acompañamiento en tu camino',
+      'promo.title': 'Empieza 2027 con tu intuición activada.', 'promo.text': 'Una sesión de inicio de año con Angel Channeling – para claridad, guía interior y un nuevo comienzo consciente.', 'promo.price': '77 € en lugar de 88 € · hasta el 31 de enero de 2027', 'promo.badge': 'Inicio de año', 'promo.note': 'Especial inicio de año · hasta el 31.01.2027',
       'offers.per_session': '/ Sesión', 'offers.per_package': '/ Paquete', 'offers.inquire': 'Solicitar ahora', 'offers.recommended': 'Recomendado',
       'guide.badge': 'Guía Gratuita', 'guide.book_title': '3 Señales de que tu<br/><em>Intuición te habla</em>',
       'guide.book_sub': 'Reconoce los mensajes silenciosos de tu guía interior – y aprende a confiar en ellos.',
@@ -472,7 +489,7 @@
       'guide.name_placeholder': 'Tu nombre', 'guide.email_placeholder': 'Tu dirección de email',
       'guide.submit': 'Obtener guía gratis ✦', 'guide.disclaimer': 'Sin spam. Solo contenido valioso. Cancela cuando quieras.',
       'cta.title': '¿Lista para volver a tu<br/><em>fuerza interior</em>?',
-      'cta.sub': 'Escríbeme un mensaje corto con tu intención, la oferta que te interesa y tus días y horarios preferidos. Te respondo personalmente con propuestas de fecha y toda la información sobre el proceso y el pago.',
+      'cta.sub': 'Escríbeme en breve qué oferta te interesa, cuál es tu intención y si prefieres por la mañana o por la tarde. Te respondo personalmente con propuestas de fecha concretas y toda la información sobre el proceso y el pago.',
       'cta.btn': 'Solicitar por email ✦', 'cta.insta_label': 'O escríbeme un mensaje directo en Instagram:', 'cta.email_label': 'Mi email:',
       'footer.disclaimer': 'Mis servicios son exclusivamente para el desarrollo personal y espiritual y no reemplazan ningún tratamiento médico o terapéutico.',
     }
@@ -484,20 +501,27 @@
     en: 'guides/3-Signs-Intuition-EN.pdf',
     es: 'guides/3-Senales-Intuicion-ES.pdf'
   };
+  // Jahresstart-Special: endet automatisch am 1. Februar 2027 (Berliner Zeit)
+  const PROMO = Date.now() < new Date('2027-02-01T00:00:00+01:00').getTime();
+  if (!PROMO) {
+    document.querySelectorAll('.promo-only').forEach(el => el.remove());
+    const ps = document.getElementById('price-single'); if (ps) ps.textContent = '88 €';
+  }
   const MAIL = {
     de: { subject: { single:'Anfrage Einzel-Session', package:'Anfrage 3er-Paket', general:'Session-Anfrage' },
-          type: { single:'Einzel-Session (60 Min · 88 €)', package:'3er-Paket (3 × 60 Min · 222 €)', general:'Einzel-Session / 3er-Paket' },
-          body: t => `Hallo Anaiss,\n\nich interessiere mich für: ${t}\n\nMein Anliegen (kurz):\n\nMeine Terminwünsche (Tage / Uhrzeiten):\n\nSprache der Session: Deutsch / English / Español\n\nViele Grüße\n` },
+          type: { single:'Einzel-Session (60 Min · {P})', package:'3er-Paket (3 × 60 Min · 222 €)', general:'Einzel-Session / 3er-Paket' },
+          body: t => `Hallo Anaiss,\n\nich interessiere mich für: ${t}\n\nMein Anliegen (kurz):\n\nIch habe lieber Zeit: vormittags / nachmittags\n\nSprache der Session: Deutsch / English / Español\n\nViele Grüße\n` },
     en: { subject: { single:'Request: Single Session', package:'Request: 3-Session Package', general:'Session Request' },
-          type: { single:'Single Session (60 min · €88)', package:'3-Session Package (3 × 60 min · €222)', general:'Single Session / 3-Session Package' },
-          body: t => `Hi Anaiss,\n\nI'm interested in: ${t}\n\nMy intention (briefly):\n\nPreferred days / times:\n\nSession language: English / Deutsch / Español\n\nWarm regards\n` },
+          type: { single:'Single Session (60 min · {P})', package:'3-Session Package (3 × 60 min · €222)', general:'Single Session / 3-Session Package' },
+          body: t => `Hi Anaiss,\n\nI'm interested in: ${t}\n\nMy intention (briefly):\n\nI prefer: mornings / afternoons\n\nSession language: English / Deutsch / Español\n\nWarm regards\n` },
     es: { subject: { single:'Solicitud: Sesión individual', package:'Solicitud: Paquete 3 sesiones', general:'Solicitud de sesión' },
-          type: { single:'Sesión individual (60 min · 88 €)', package:'Paquete 3 sesiones (3 × 60 min · 222 €)', general:'Sesión individual / Paquete 3 sesiones' },
-          body: t => `Hola Anaiss,\n\nMe interesa: ${t}\n\nMi intención (en breve):\n\nDías / horarios preferidos:\n\nIdioma de la sesión: Español / Deutsch / English\n\nUn abrazo\n` }
+          type: { single:'Sesión individual (60 min · {P})', package:'Paquete 3 sesiones (3 × 60 min · 222 €)', general:'Sesión individual / Paquete 3 sesiones' },
+          body: t => `Hola Anaiss,\n\nMe interesa: ${t}\n\nMi intención (en breve):\n\nPrefiero: por la mañana / por la tarde\n\nIdioma de la sesión: Español / Deutsch / English\n\nUn abrazo\n` }
   };
   function buildMail(lang, kind) {
     const m = MAIL[lang] || MAIL.de;
-    return 'mailto:contact@yourintuitivespace.com?subject=' + encodeURIComponent(m.subject[kind]) + '&body=' + encodeURIComponent(m.body(m.type[kind]));
+    const price = PROMO ? { de:'77 € Jahresstart-Special', en:'€77 New Year special', es:'77 € especial inicio de año' }[lang] : { de:'88 €', en:'€88', es:'88 €' }[lang];
+    return 'mailto:contact@yourintuitivespace.com?subject=' + encodeURIComponent(m.subject[kind]) + '&body=' + encodeURIComponent(m.body(m.type[kind].replace('{P}', price)));
   }
 
   // ── LANGUAGE ENGINE ─────────────────────────────────────────────────────────
