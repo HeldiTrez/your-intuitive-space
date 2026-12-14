@@ -417,7 +417,7 @@
       'guide.name_placeholder': 'Dein Vorname', 'guide.email_placeholder': 'Deine E‑Mail-Adresse',
       'guide.submit': 'Guide kostenlos erhalten ✦', 'guide.disclaimer': 'Kein Spam. Nur wertvolle Inhalte. Abmeldung jederzeit möglich.',
       'cta.title': 'Bereit, wieder in deine<br/><em>innere Kraft</em> zu kommen?',
-      'cta.sub': 'Schreib mir kurz, welches Angebot dich interessiert und ob du lieber vormittags oder nachmittags Zeit hast. Dein Thema musst du vorab nicht verraten – die Botschaften kommen in der Session. Ich antworte dir persönlich mit konkreten Terminvorschlägen und allen Infos zu Ablauf und Bezahlung.',
+      'cta.sub': 'Schreib mir kurz, welches Angebot dich interessiert und ob du lieber vormittags oder nachmittags Zeit hast. Dein Thema kannst du mir vorab mitteilen – ganz so, wie es sich für dich stimmig anfühlt. Die genauen Botschaften für dich kommen in der Session. Ich antworte dir persönlich mit konkreten Terminvorschlägen und allen Infos zu Ablauf und Bezahlung.',
       'cta.btn': 'Per E‑Mail anfragen ✦', 'cta.insta_label': 'Oder schreib mir eine Direktnachricht auf Instagram:', 'cta.email_label': 'Meine E‑Mail-Adresse:',
       'footer.disclaimer': 'Meine Angebote dienen ausschließlich der persönlichen und spirituellen Entwicklung und ersetzen keine medizinische oder therapeutische Behandlung.',
     },
@@ -453,7 +453,7 @@
       'guide.name_placeholder': 'Your first name', 'guide.email_placeholder': 'Your email address',
       'guide.submit': 'Get free guide ✦', 'guide.disclaimer': 'No spam. Only valuable content. Unsubscribe anytime.',
       'cta.title': 'Ready to return to<br/><em>your inner power</em>?',
-      'cta.sub': 'Send me a short message: which offering you are interested in and whether you prefer mornings or afternoons. No need to share your topic in advance – the messages come in the session. I will reply personally with concrete date suggestions and all details on the process and payment.',
+      'cta.sub': 'Send me a short message: which offering you are interested in and whether you prefer mornings or afternoons. You are welcome to share your topic in advance – just as it feels right for you. The exact messages for you come in the session. I will reply personally with concrete date suggestions and all details on the process and payment.',
       'cta.btn': 'Request by email ✦', 'cta.insta_label': 'Or send me a direct message on Instagram:', 'cta.email_label': 'My email address:',
       'footer.disclaimer': 'My offerings are exclusively for personal and spiritual development and do not replace medical or therapeutic treatment.',
     },
@@ -489,7 +489,7 @@
       'guide.name_placeholder': 'Tu nombre', 'guide.email_placeholder': 'Tu dirección de email',
       'guide.submit': 'Obtener guía gratis ✦', 'guide.disclaimer': 'Sin spam. Solo contenido valioso. Cancela cuando quieras.',
       'cta.title': '¿Lista para volver a tu<br/><em>fuerza interior</em>?',
-      'cta.sub': 'Escríbeme en breve qué oferta te interesa y si prefieres por la mañana o por la tarde. No necesitas contarme tu tema antes: los mensajes llegan en la sesión. Te respondo personalmente con propuestas de fecha concretas y toda la información sobre el proceso y el pago.',
+      'cta.sub': 'Escríbeme en breve qué oferta te interesa y si prefieres por la mañana o por la tarde. Si quieres, puedes contarme tu tema antes, como lo sientas. Los mensajes exactos para ti llegan en la sesión. Te respondo personalmente con propuestas de fecha concretas y toda la información sobre el proceso y el pago.',
       'cta.btn': 'Solicitar por email ✦', 'cta.insta_label': 'O escríbeme un mensaje directo en Instagram:', 'cta.email_label': 'Mi email:',
       'footer.disclaimer': 'Mis servicios son exclusivamente para el desarrollo personal y espiritual y no reemplazan ningún tratamiento médico o terapéutico.',
     }
@@ -510,13 +510,13 @@
   const MAIL = {
     de: { subject: { single:'Anfrage Einzel-Session', package:'Anfrage 3er-Paket', general:'Session-Anfrage' },
           type: { single:'Einzel-Session (60 Min · {P})', package:'3er-Paket (3 × 60 Min · 222 €)', general:'Einzel-Session / 3er-Paket' },
-          body: t => `Hallo Anaiss,\n\nich interessiere mich für: ${t}\n\nIch habe lieber Zeit: vormittags / nachmittags\n\nSprache der Session: Deutsch / English / Español\n\nViele Grüße\n` },
+          body: t => `Hallo Anaiss,\n\nich interessiere mich für: ${t}\n\nIch habe lieber Zeit: vormittags / nachmittags\n\nMein Thema (optional):\n\nSprache der Session: Deutsch / English / Español\n\nViele Grüße\n` },
     en: { subject: { single:'Request: Single Session', package:'Request: 3-Session Package', general:'Session Request' },
           type: { single:'Single Session (60 min · {P})', package:'3-Session Package (3 × 60 min · €222)', general:'Single Session / 3-Session Package' },
-          body: t => `Hi Anaiss,\n\nI'm interested in: ${t}\n\nI prefer: mornings / afternoons\n\nSession language: English / Deutsch / Español\n\nWarm regards\n` },
+          body: t => `Hi Anaiss,\n\nI'm interested in: ${t}\n\nI prefer: mornings / afternoons\n\nMy topic (optional):\n\nSession language: English / Deutsch / Español\n\nWarm regards\n` },
     es: { subject: { single:'Solicitud: Sesión individual', package:'Solicitud: Paquete 3 sesiones', general:'Solicitud de sesión' },
           type: { single:'Sesión individual (60 min · {P})', package:'Paquete 3 sesiones (3 × 60 min · 222 €)', general:'Sesión individual / Paquete 3 sesiones' },
-          body: t => `Hola Anaiss,\n\nMe interesa: ${t}\n\nPrefiero: por la mañana / por la tarde\n\nIdioma de la sesión: Español / Deutsch / English\n\nUn abrazo\n` }
+          body: t => `Hola Anaiss,\n\nMe interesa: ${t}\n\nPrefiero: por la mañana / por la tarde\n\nMi tema (opcional):\n\nIdioma de la sesión: Español / Deutsch / English\n\nUn abrazo\n` }
   };
   function buildMail(lang, kind) {
     const m = MAIL[lang] || MAIL.de;
